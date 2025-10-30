@@ -414,6 +414,7 @@
       "packagesPath": "C:\\Users\\Darlan\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.Application\\obj\\",
       "projectStyle": "PackageReference",
+      "UsingMicrosoftNETSdk": false,
       "configFilePaths": [
         "C:\\Users\\Darlan\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],

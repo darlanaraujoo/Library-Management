@@ -6086,12 +6086,13 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebApi\\LibraryManagement.WebApi.csproj",
-      "projectName": "LibraryManagement.WebApi",
-      "projectPath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebApi\\LibraryManagement.WebApi.csproj",
+      "projectUniqueName": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebAPI\\LibraryManagement.WebAPI.csproj",
+      "projectName": "LibraryManagement.WebAPI",
+      "projectPath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebAPI\\LibraryManagement.WebAPI.csproj",
       "packagesPath": "C:\\Users\\Darlan\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebApi\\obj\\",
+      "outputPath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebAPI\\obj\\",
       "projectStyle": "PackageReference",
+      "UsingMicrosoftNETSdk": false,
       "configFilePaths": [
         "C:\\Users\\Darlan\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],

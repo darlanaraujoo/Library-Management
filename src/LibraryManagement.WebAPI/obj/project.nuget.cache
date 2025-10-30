@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "7I3xLzTSAq0=",
+  "dgSpecHash": "crXbWse2XIs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebApi\\LibraryManagement.WebApi.csproj",
+  "projectFilePath": "C:\\Users\\Darlan\\OneDrive\\DARLAN\\PROJETOS\\Library-Management\\src\\LibraryManagement.WebAPI\\LibraryManagement.WebAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Darlan\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\Darlan\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
