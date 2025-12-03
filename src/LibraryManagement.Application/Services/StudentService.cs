@@ -17,15 +17,15 @@ public class StudentService : IBaseService<StudentDto>
         _mapper = mapper;
     }
 
-    public async Task<StudentDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<StudentDto?> FindById(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Students.GetByIdAsync(id, cancellationToken);
+        var entity = await _uow.Students.FindByIdAsync(id, cancellationToken);
         return entity is null ? null : _mapper.Map<StudentDto>(entity);
     }
 
-    public async Task<IReadOnlyList<StudentDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<StudentDto>> List(CancellationToken cancellationToken = default)
     {
-        var entities = await _uow.Students.GetAllAsync(cancellationToken);
+        var entities = await _uow.Students.ListAsync(cancellationToken);
         return entities.Select(_mapper.Map<StudentDto>).ToList();
     }
 
@@ -39,7 +39,7 @@ public class StudentService : IBaseService<StudentDto>
 
     public async Task UpdateAsync(int id, StudentDto dto, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Students.GetByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Student not found");
+        var entity = await _uow.Students.FindByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Student not found");
         _mapper.Map(dto, entity);
         _uow.Students.Update(entity);
         await _uow.SaveChangesAsync(cancellationToken);
@@ -47,7 +47,7 @@ public class StudentService : IBaseService<StudentDto>
 
     public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Students.GetByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Student not found");
+        var entity = await _uow.Students.FindByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Student not found");
         _uow.Students.Remove(entity);
         await _uow.SaveChangesAsync(cancellationToken);
     }

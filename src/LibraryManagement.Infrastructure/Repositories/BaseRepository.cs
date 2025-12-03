@@ -16,10 +16,10 @@ public class BaseRepository<TEntity> : IRepository<TEntity> where TEntity : Enti
         _dbContext = dbContext;
     }
 
-    public async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<TEntity?> FindByIdAsync(int id, CancellationToken cancellationToken = default)
         => await Entities.FindAsync(new object?[] { id }, cancellationToken);
 
-    public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<TEntity>> ListAsync(CancellationToken cancellationToken = default)
         => await Entities.AsNoTracking().ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default)

@@ -14,13 +14,13 @@ public class StudentsController : BaseController
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<StudentDto>>> GetAll(CancellationToken ct)
-        => Ok(await _service.GetAllAsync(ct));
+    public async Task<ActionResult<IReadOnlyList<StudentDto>>> List(CancellationToken ct)
+        => Ok(await _service.List(ct));
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<StudentDto>> GetById(int id, CancellationToken ct)
+    public async Task<ActionResult<StudentDto>> FindById(int id, CancellationToken ct)
     {
-        var dto = await _service.GetByIdAsync(id, ct);
+        var dto = await _service.FindById(id, ct);
         return dto is null ? NotFound() : Ok(dto);
     }
 
@@ -28,7 +28,7 @@ public class StudentsController : BaseController
     public async Task<ActionResult<int>> Create([FromBody] StudentDto dto, CancellationToken ct)
     {
         var id = await _service.CreateAsync(dto, ct);
-        return CreatedAtAction(nameof(GetById), new { id }, id);
+        return CreatedAtAction(nameof(FindById), new { id }, id);
     }
 
     [HttpPut("{id:int}")]

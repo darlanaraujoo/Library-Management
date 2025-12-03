@@ -17,15 +17,15 @@ public class ClassService : IBaseService<ClassDto>
         _mapper = mapper;
     }
 
-    public async Task<ClassDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<ClassDto?> FindById(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Classes.GetByIdAsync(id, cancellationToken);
+        var entity = await _uow.Classes.FindByIdAsync(id, cancellationToken);
         return entity is null ? null : _mapper.Map<ClassDto>(entity);
     }
 
-    public async Task<IReadOnlyList<ClassDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<ClassDto>> List(CancellationToken cancellationToken = default)
     {
-        var entities = await _uow.Classes.GetAllAsync(cancellationToken);
+        var entities = await _uow.Classes.ListAsync(cancellationToken);
         return entities.Select(_mapper.Map<ClassDto>).ToList();
     }
 
@@ -39,7 +39,7 @@ public class ClassService : IBaseService<ClassDto>
 
     public async Task UpdateAsync(int id, ClassDto dto, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Classes.GetByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Class not found");
+        var entity = await _uow.Classes.FindByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Class not found");
         _mapper.Map(dto, entity);
         _uow.Classes.Update(entity);
         await _uow.SaveChangesAsync(cancellationToken);
@@ -47,7 +47,7 @@ public class ClassService : IBaseService<ClassDto>
 
     public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await _uow.Classes.GetByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Class not found");
+        var entity = await _uow.Classes.FindByIdAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Class not found");
         _uow.Classes.Remove(entity);
         await _uow.SaveChangesAsync(cancellationToken);
     }
